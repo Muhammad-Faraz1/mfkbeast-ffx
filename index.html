@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFKBEAST FFX | Professional Forex Trading Edge</title>
+
+  <meta name="description" content="MFKBEAST FFX by Muhammad Faraz – professional forex trading, technical & fundamental analysis, risk management, and the custom MFKBEAST Indicator.">
+  <meta name="theme-color" content="#020617">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <style>
+    :root {
+      --bg-main: #020617;
+      --bg-section: rgba(15, 23, 42, 0.95);
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.15);
+      --accent-gold: #facc15;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --radius-xl: 20px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.65));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .beast-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #22d3ee, #f97316, #facc15, #22d3ee);
+      padding: 2px;
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .beast-logo span {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #0f172a 0, #020617 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--accent-gold);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text .title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-text .subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.35), rgba(37, 99, 235, 0.1));
+      border: 1px solid rgba(250, 204, 21, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: #fefce8;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-cta i {
+      font-size: 0.8rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* HERO */
+    main {
+      padding-top: 70px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 2.5rem;
+      padding: 4rem 0 5rem;
+    }
+
+    .hero-left {
+      position: relative;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem 0.25rem 0.25rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-bottom: 1.1rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-label span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, rgba(34, 211, 238, 0.9), rgba(37, 99, 235, 0.65));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.75);
+      color: #e0f2fe;
+      font-size: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3.1vw, 3.3rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(120deg, #e5e7eb, #facc15, #22d3ee);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title span {
+      color: #f9fafb;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.25rem 0.8rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .pill i {
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, background 0.18s ease-out, border-color 0.18s ease-out, color 0.18s ease-out;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(130deg, #22d3ee, #38bdf8, #facc15);
+      color: #020617;
+      box-shadow: 0 18px 40px rgba(8, 47, 73, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 22px 55px rgba(8, 47, 73, 0.85);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta-item span {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-meta-item strong {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .hero-tag-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #22c55e, #15803d);
+      box-shadow: 0 0 13px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 1.2rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.18), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(from 210deg, #f97316, #22d3ee, #facc15, #f97316);
+      box-shadow: 0 0 26px rgba(248, 250, 252, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #020617;
+    }
+
+    .profile-details h2 {
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .profile-details p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-ribbon {
+      border-radius: 999px;
+      padding: 0.3rem 0.65rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(34, 211, 238, 0.8);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #bae6fd;
+    }
+
+    .hero-ribbon i {
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    .hero-matrix {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.96)),
+        url("https://images.pexels.com/photos/7567441/pexels-photo-7567441.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat;
+      margin-bottom: 1rem;
+    }
+
+    .hero-matrix-inner {
+      padding: 0.9rem 1rem 1rem;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.98));
+    }
+
+    .matrix-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+    }
+
+    .matrix-header span {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .matrix-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .matrix-pill {
+      font-size: 0.64rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .matrix-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      font-size: 0.7rem;
+    }
+
+    .matrix-stat {
+      padding: 0.55rem 0.6rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(30, 64, 175, 0.7);
+    }
+
+    .matrix-stat strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+      color: #e5e7eb;
+    }
+
+    .matrix-stat.success {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+    }
+
+    .matrix-stat.warn {
+      border-color: rgba(250, 204, 21, 0.7);
+      color: #fef9c3;
+    }
+
+    .matrix-stat.risk {
+      border-color: rgba(248, 113, 113, 0.7);
+      color: #fee2e2;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      margin-top: 0.75rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-footer .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-card-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hero-card-footer a i {
+      font-size: 0.8rem;
+    }
+
+    .hero-card-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 3.75rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-surface {
+      background: var(--bg-section);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 2rem 1.6rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text-muted);
+    }
+
+    .about-list i {
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .about-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-left: 3px solid rgba(34, 197, 94, 0.7);
+      padding-left: 0.7rem;
+    }
+
+    .about-profile-card {
+      background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 55%), rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 1.4rem 1.3rem;
+    }
+
+    .about-profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(from 260deg, #22d3ee, #f97316, #22c55e, #22d3ee);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #0f172a 0, #020617 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e5e7eb;
+    }
+
+    .about-avatar-inner span {
+      color: var(--accent-gold);
+    }
+
+    .about-bio h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-bio p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-tag {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-muted);
+    }
+
+    .about-contacts {
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.33rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .about-contacts a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .about-contacts a:hover {
+      text-decoration: underline;
+    }
+
+    /* STRATEGY / FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+      pointer-events: none;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .feature-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: #e5e7eb;
+    }
+
+    .feature-meta {
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-list {
+      margin-top: 0.5rem;
+      padding-left: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.28rem;
+    }
+
+    .features-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .features-visual {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(56, 189, 248, 0.8);
+      background:
+        linear-gradient(150deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98)),
+        url("https://images.pexels.com/photos/6802047/pexels-photo-6802047.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat;
+    }
+
+    .features-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7));
+    }
+
+    .features-overlay-inner {
+      position: relative;
+      padding: 1.2rem 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .features-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.74rem;
+    }
+
+    .features-badge {
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.96);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.63rem;
+    }
+
+    .features-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      font-size: 0.72rem;
+    }
+
+    .features-kpi {
+      padding: 0.5rem 0.55rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .features-kpi strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 0.12rem;
+    }
+
+    .features-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .features-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+    }
+
+    .legend-dot.tech {
+      background: #38bdf8;
+    }
+
+    .legend-dot.fund {
+      background: #facc15;
+    }
+
+    .legend-dot.risk {
+      background: #f97316;
+    }
+
+    /* INDICATOR */
+    .indicator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.9rem;
+      align-items: stretch;
+    }
+
+    .indicator-main h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .indicator-main p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .indicator-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 1rem;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .indicator-points li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .indicator-points i {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(22, 101, 52, 0.8);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+    }
+
+    .indicator-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .indicator-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.1rem;
+    }
+
+    .indicator-card {
+      border-radius: 18px;
+      padding: 1rem;
+      background: linear-gradient(150deg, rgba(8, 47, 73, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.9);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: 0 18px 40px rgba(8, 47, 73, 0.8);
+    }
+
+    .indicator-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.78rem;
+    }
+
+    .indicator-label {
+      color: var(--text-muted);
+    }
+
+    .indicator-value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .indicator-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .indicator-badges span {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      color: #e0f2fe;
+    }
+
+    /* AI ASSISTANT */
+    .ai-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    .ai-copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .ai-copy ul {
+      margin-top: 0.7rem;
+      padding-left: 1.1rem;
+      font-size: 0.83rem;
+    }
+
+    .ai-copy li {
+      margin-bottom: 0.25rem;
+    }
+
+    .ai-hint {
+      font-size: 0.78rem;
+      margin-top: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .ai-chat-card {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.8);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      max-height: 360px;
+    }
+
+    .ai-chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-chat-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ai-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #22c55e, #16a34a);
+      box-shadow: 0 0 13px rgba(34, 197, 94, 0.9);
+    }
+
+    .ai-chat-window {
+      flex: 1;
+      background: #020617;
+      border-radius: 12px;
+      padding: 0.7rem;
+      font-size: 0.8rem;
+      overflow-y: auto;
+      margin-bottom: 0.6rem;
+      border: 1px solid rgba(30, 64, 175, 0.9);
+    }
+
+    .ai-message {
+      margin-bottom: 0.45rem;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .ai-message-label {
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .ai-message.user .ai-message-label {
+      color: #facc15;
+    }
+
+    .ai-message.bot .ai-message-label {
+      color: #38bdf8;
+    }
+
+    .ai-message-text {
+      color: #e5e7eb;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .ai-input-row input::placeholder {
+      color: #6b7280;
+    }
+
+    .ai-input-row button {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(120deg, #22d3ee, #38bdf8);
+      color: #020617;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ai-input-row button:hover {
+      filter: brightness(1.05);
+    }
+
+    .ai-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+    }
+
+    .ai-suggestions button {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text-muted);
+      padding: 0.18rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .ai-suggestions button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .field-group {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .field-group > div {
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 0.6rem 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3);
+    }
+
+    .contact-alt {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .contact-alt a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-alt a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-card {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-quick {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .contact-quick a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-quick a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(31, 41, 55, 1);
+      padding: 1.4rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-row span i {
+      color: #f97316;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .about-grid,
+      .features-layout,
+      .indicator-grid,
+      .ai-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        inset: 100% 0 auto;
+        background: rgba(15, 23, 42, 0.98);
+        border-bottom: 1px solid rgba(31, 41, 55, 1);
+        padding: 0.75rem 1.5rem 0.85rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2.1rem;
+      }
+
+      .section-surface {
+        padding: 1.6rem 1.25rem;
+      }
+
+      .features-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .indicator-points {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .field-group {
+        flex-direction: column;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.9rem;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+      }
+
+      .ai-chat-card {
+        max-height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner container">
+      <div class="brand">
+        <div class="beast-logo">
+          <span>BEAST</span>
+        </div>
+        <div class="brand-text">
+          <span class="title">MFKBEAST FFX</span>
+          <span class="subtitle">Precision & Risk Discipline</span>
+        </div>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#strategy" class="nav-link">Strategy</a>
+        <a href="#indicator" class="nav-link">Indicator</a>
+        <a href="#assistant" class="nav-link">AI Assistant</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer" class="nav-cta">
+        <i class="fa-brands fa-telegram"></i>
+        <span>Talk to Faraz</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-left reveal">
+        <div class="hero-label">
+          <span><i class="fa-solid fa-bolt"></i></span>
+          <span>Advanced price action, smart money & macro fundamentals</span>
+        </div>
+
+        <h1 class="hero-title">
+          Master the <span>Forex Market</span> with a Beast-Level Edge.
+        </h1>
+
+        <p class="hero-subtitle">
+          Muhammad Faraz (MFKBEAST FFX) combines institutional-grade technicals, macro fundamentals and strict risk
+          management to build sustainable forex consistency — not lottery wins.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="pill">
+            <i class="fa-solid fa-chart-line"></i>
+            Liquidity, order blocks, & market structure
+          </div>
+          <div class="pill">
+            <i class="fa-solid fa-globe"></i>
+            CPI, NFP, rate decisions & news impact
+          </div>
+          <div class="pill">
+            <i class="fa-solid fa-shield-halved"></i>
+            Risk-first execution & psychology
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#indicator" class="btn btn-primary">
+            <i class="fa-solid fa-sparkles"></i>
+            Get MFKBEAST Indicator
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-solid fa-user-tie"></i>
+            Book Consultation
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="hero-tag-dot"></div>
+            <span>
+              <strong>Live market focus</strong>
+              <span>FX majors, Gold, and indices</span>
+            </span>
+          </div>
+          <div class="hero-meta-item">
+            <i class="fa-regular fa-clock"></i>
+            <span>
+              <strong>London / New York Sessions</strong>
+              <span>Backtested scalping and swing flows</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right reveal">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-profile">
+              <div class="profile-avatar">
+                <!-- Beast-themed profile placeholder (replace with your own image) -->
+                <img src="https://images.pexels.com/photos/6802045/pexels-photo-6802045.jpeg?auto=compress&cs=tinysrgb&w=400"
+                     alt="Beast themed forex trader profile">
+              </div>
+              <div class="profile-details">
+                <h2>Muhammad Faraz</h2>
+                <p>MFKBEAST FFX · Forex Strategist & Educator</p>
+              </div>
+            </div>
+
+            <div class="hero-ribbon">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+              Liquidity · SMC · Fundamentals
+            </div>
+          </div>
+
+          <div class="hero-matrix">
+            <div class="hero-matrix-inner">
+              <div class="matrix-header">
+                <span>Current Beast Bias Dashboard</span>
+                <span><i class="fa-solid fa-signal"></i> Live conditions (demo)</span>
+              </div>
+
+              <div class="matrix-pills">
+                <span class="matrix-pill">DXY & macro sentiment aligned</span>
+                <span class="matrix-pill">Liquidity sweep above Asian high</span>
+                <span class="matrix-pill">1–2R max risk per idea</span>
+              </div>
+
+              <div class="matrix-stats">
+                <div class="matrix-stat success">
+                  <strong>Trend</strong>
+                  Higher-timeframe bullish&nbsp;(H4/D1)
+                </div>
+                <div class="matrix-stat warn">
+                  <strong>Session</strong>
+                  London open volatility &amp; spreads
+                </div>
+                <div class="matrix-stat risk">
+                  <strong>Risk</strong>
+                  News: Check calendar before entries
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <div class="contact-links">
+              <a href="mailto:muhammadfaraz797@gmail.com">
+                <i class="fa-regular fa-envelope"></i>
+                muhammadfaraz797@gmail.com
+              </a>
+              <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer">
+                <i class="fa-brands fa-telegram"></i>
+                Message on Telegram
+              </a>
+            </div>
+            <div>
+              <span>Trading involves risk. This is education — not financial advice.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container section-surface reveal">
+        <div class="section-header">
+          <div class="section-kicker">About MFKBEAST FFX</div>
+          <h2 class="section-title">Precision, Patience & Professional Edge.</h2>
+          <p class="section-subtitle">
+            MFKBEAST FFX is built around clean price action, liquidity and macro awareness — not indicators cluttering
+            your charts. The goal is to read what smart money is doing and position with discipline.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Muhammad Faraz is the trader behind MFKBEAST FFX. His approach fuses institutional-style market structure,
+              liquidity zones, and order blocks with macroeconomic catalysts like CPI, NFP, FOMC and interest-rate
+              decisions.
+            </p>
+            <p>
+              Every plan starts with <strong>risk management</strong> — defining invalidation, sizing correctly, and
+              avoiding over-leverage. Trade ideas are filtered through both technical and fundamental bias so you avoid
+              fighting the dominant order flow.
+            </p>
+
+            <ul class="about-list">
+              <li><i class="fa-solid fa-check"></i> Liquidity maps, key levels &amp; session ranges</li>
+              <li><i class="fa-solid fa-check"></i> Smart Money Concepts integrated with real news flow</li>
+              <li><i class="fa-solid fa-check"></i> Scalping & intraday flows (M1–M30)</li>
+              <li><i class="fa-solid fa-check"></i> Swing outlooks on H4 &amp; Daily</li>
+              <li><i class="fa-solid fa-check"></i> Focus on drawdown control & compounding</li>
+              <li><i class="fa-solid fa-check"></i> Clear rules for entries, exits & management</li>
+            </ul>
+
+            <p class="about-note">
+              The mission is simple: develop traders who understand <strong>why</strong> price moves, not just where to
+              click buy or sell.
+            </p>
+          </div>
+
+          <aside class="about-profile-card">
+            <div class="about-profile-header">
+              <div class="about-avatar">
+                <div class="about-avatar-inner">
+                  MF<span>K</span>
+                </div>
+              </div>
+              <div class="about-bio">
+                <h3>Muhammad Faraz</h3>
+                <p>MFKBEAST FFX · Forex Strategy & Education</p>
+                <p>Based on disciplined risk, clarity & clean execution.</p>
+              </div>
+            </div>
+
+            <div class="about-tags">
+              <span class="about-tag">Price Action &amp; Liquidity</span>
+              <span class="about-tag">Smart Money Concepts</span>
+              <span class="about-tag">Macro Fundamentals</span>
+              <span class="about-tag">Scalping &amp; Intraday</span>
+            </div>
+
+            <div class="about-contacts">
+              <span><strong>Email</strong> ·
+                <a href="mailto:muhammadfaraz797@gmail.com">muhammadfaraz797@gmail.com</a>
+              </span>
+              <span><strong>Telegram</strong> ·
+                <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer">@farazayy_y</a>
+              </span>
+            </div>
+
+            <p style="font-size:0.78rem;color:var(--text-muted);">
+              For indicator access, market outlooks or 1:1 sessions, reach out directly on Telegram.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGY / FEATURES -->
+    <section id="strategy">
+      <div class="container section-surface reveal">
+        <div class="section-header">
+          <div class="section-kicker">Forex Trading Edge</div>
+          <h2 class="section-title">Technical + Fundamental + Risk = Beast Mode.</h2>
+          <p class="section-subtitle">
+            MFKBEAST FFX blends smart technicals, fundamentals and risk parameters into a repeatable process you can
+            apply across pairs and conditions.
+          </p>
+        </div>
+
+        <div class="features-layout">
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-candlestick-chart"></i>
+              </div>
+              <h3>Technical Analysis</h3>
+              <p class="feature-meta">Price action · Liquidity · SMC</p>
+              <p>
+                Read the story behind each candle: market structure, liquidity sweeps, order blocks, and session highs &
+                lows.
+              </p>
+              <ul class="feature-list">
+                <li>Multi-timeframe top-down analysis</li>
+                <li>High-probability execution zones</li>
+                <li>Clean charts — no indicator overload</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-newspaper"></i>
+              </div>
+              <h3>Fundamental Analysis</h3>
+              <p class="feature-meta">News + Macro sentiment</p>
+              <p>
+                Trade with the tide of macro flows — not against them. Fundamentals guide direction; technicals refine
+                entries.
+              </p>
+              <ul class="feature-list">
+                <li>CPI, NFP, FOMC & rate decisions</li>
+                <li>Dollar strength, risk-on / risk-off</li>
+                <li>News filters for scalpers & swing traders</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <h3>Risk & Execution</h3>
+              <p class="feature-meta">Capital protection first</p>
+              <p>
+                You can always catch another move — but you can’t easily recover lost discipline. Risk defines survival.
+              </p>
+              <ul class="feature-list">
+                <li>Max risk per trade & per day</li>
+                <li>Clear invalidation, not hope</li>
+                <li>Pre-session planning & journaling</li>
+              </ul>
+            </article>
+          </div>
+
+          <aside class="features-visual">
+            <div class="features-overlay"></div>
+            <div class="features-overlay-inner">
+              <div class="features-badge-row">
+                <span class="features-badge">MFKBEAST Trading Process</span>
+                <span>Scan → Bias → Plan → Execute → Journal</span>
+              </div>
+
+              <div class="features-kpi-row">
+                <div class="features-kpi">
+                  <strong>Scan</strong>
+                  Liquidity, sessions & macro calendar
+                </div>
+                <div class="features-kpi">
+                  <strong>Plan</strong>
+                  Levels, scenarios & invalidation
+                </div>
+                <div class="features-kpi">
+                  <strong>Execute</strong>
+                  Wait for price to come to you
+                </div>
+              </div>
+
+              <div style="height:1px;background:linear-gradient(90deg,rgba(56,189,248,0.4),rgba(248,250,252,0.1));margin:0.7rem 0;"></div>
+
+              <p style="font-size:0.8rem;color:var(--text-main);">
+                Smart technicals define the map. Fundamentals confirm the direction. Risk rules keep you in the game
+                long enough to benefit from your edge.
+              </p>
+
+              <div class="features-legend">
+                <span><span class="legend-dot tech"></span> Technical confluence</span>
+                <span><span class="legend-dot fund"></span> Fundamental bias</span>
+                <span><span class="legend-dot risk"></span> Risk constraints</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MFKBEAST INDICATOR -->
+    <section id="indicator">
+      <div class="container section-surface reveal">
+        <div class="section-header">
+          <div class="section-kicker">MFKBEAST Indicator</div>
+          <h2 class="section-title">Visualize Smart Money Liquidity in Real Time.</h2>
+          <p class="section-subtitle">
+            The custom MFKBEAST Indicator is designed to highlight institutional footprints, liquidity grabs, and clean
+            execution zones — especially for scalpers and intraday traders.
+          </p>
+        </div>
+
+        <div class="indicator-grid">
+          <div class="indicator-main">
+            <h3>What the Indicator Helps You See</h3>
+            <p>
+              MFKBEAST Indicator is built to support disciplined trading, not replace it. It visualizes areas where
+              larger players may be active, so you can align with liquidity instead of chasing price.
+            </p>
+
+            <ul class="indicator-points">
+              <li>
+                <i class="fa-solid fa-fire"></i>
+                Buyer vs seller pressure zones with potential institutional activity.
+              </li>
+              <li>
+                <i class="fa-solid fa-droplet"></i>
+                Liquidity pools & stop clusters above/below structure.
+              </li>
+              <li>
+                <i class="fa-solid fa-bullseye"></i>
+                Smart Money Concepts (SMC) aligned markups/markdowns.
+              </li>
+              <li>
+                <i class="fa-solid fa-stopwatch"></i>
+                Scalping optimization for M1, M3, M5 and intraday timeframes.
+              </li>
+            </ul>
+
+            <p class="indicator-note">
+              MFKBEAST Indicator works best when combined with your own technical and fundamental bias. It does not
+              guarantee profits and should never be used without strict risk management.
+            </p>
+
+            <div class="indicator-cta-row">
+              <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer" class="btn btn-primary">
+                <i class="fa-brands fa-telegram"></i>
+                Request Indicator Access
+              </a>
+              <a href="#assistant" class="btn btn-outline">
+                <i class="fa-solid fa-robot"></i>
+                Ask the AI about usage
+              </a>
+            </div>
+          </div>
+
+          <aside class="indicator-card">
+            <div class="indicator-row">
+              <div>
+                <div class="indicator-label">Profile</div>
+                <div class="indicator-value">MFKBEAST Indicator</div>
+              </div>
+              <div>
+                <div class="indicator-label">Best For</div>
+                <div class="indicator-value">Scalpers &amp; Intraday</div>
+              </div>
+            </div>
+
+            <div class="indicator-row">
+              <div>
+                <div class="indicator-label">Focus</div>
+                <div class="indicator-value">Liquidity · Zones · Bias</div>
+              </div>
+              <div>
+                <div class="indicator-label">Style</div>
+                <div class="indicator-value">Clean &amp; Non-Cluttered</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="indicator-label">Supported Timeframes</div>
+              <div class="indicator-badges">
+                <span>M1</span>
+                <span>M3</span>
+                <span>M5</span>
+                <span>M15</span>
+                <span>M30</span>
+              </div>
+            </div>
+
+            <p style="font-size:0.78rem;color:#e5e7eb;margin-top:0.5rem;">
+              Full access details & setup are handled 1:1 via Telegram to ensure responsible use and a clear
+              understanding of risk.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section id="assistant">
+      <div class="container section-surface reveal">
+        <div class="section-header">
+          <div class="section-kicker">Beast AI Assistant</div>
+          <h2 class="section-title">Ask Basic Forex Questions 24/7.</h2>
+          <p class="section-subtitle">
+            A lightweight educational chatbot to help new and developing traders understand core forex concepts,
+            terminology and risk ideas before speaking directly with Faraz.
+          </p>
+        </div>
+
+        <div class="ai-layout">
+          <div class="ai-copy">
+            <p>
+              Use the Beast AI Assistant to quickly review fundamentals like what forex is, how leverage works, what
+              spreads are, and why risk control is everything. It does <strong>not</strong> provide signals or financial
+              advice — only general education.
+            </p>
+
+            <ul>
+              <li>What is the forex market and how does it work?</li>
+              <li>What are lots, pips, spreads and commissions?</li>
+              <li>How does leverage amplify both profits and losses?</li>
+              <li>What makes a solid risk management plan?</li>
+              <li>What is the difference between technical and fundamental analysis?</li>
+            </ul>
+
+            <p class="ai-hint">
+              Try asking things like <em>“What is forex?”</em>, <em>“Explain leverage”</em>,
+              <em>“What is risk management?”</em>, or <em>“technical vs fundamental analysis”</em>.
+              For in-depth mentoring or indicator access, send a message on Telegram.
+            </p>
+          </div>
+
+          <aside class="ai-chat-card">
+            <div class="ai-chat-header">
+              <span>
+                <span class="ai-status-dot"></span>
+                Beast AI · Educational Only
+              </span>
+              <span style="font-size:0.72rem;color:var(--text-muted);">
+                No signals · No guarantees
+              </span>
+            </div>
+
+            <div class="ai-chat-window" id="chatBox" aria-live="polite"></div>
+
+            <div class="ai-input-row">
+              <input type="text" id="userInput" placeholder="Ask a basic forex question..." autocomplete="off">
+              <button type="button" id="askButton">
+                <span>Ask</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+
+            <div class="ai-suggestions">
+              <button type="button" data-question="What is forex?">What is forex?</button>
+              <button type="button" data-question="Explain leverage in forex.">Leverage</button>
+              <button type="button" data-question="What is risk management in forex trading?">Risk</button>
+              <button type="button" data-question="Difference between technical and fundamental analysis?">Tech vs
+                Fund</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container section-surface reveal">
+        <div class="section-header">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Reach Out to MFKBEAST FFX.</h2>
+          <p class="section-subtitle">
+            Use the form below to send an enquiry, or connect directly via email or Telegram for faster responses.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <form id="contactForm">
+              <div class="field-group">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Your full name" required>
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <label for="topic">Topic</label>
+              <input id="topic" name="topic" type="text"
+                     placeholder="e.g. Indicator access, education, consultation" required>
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4"
+                        placeholder="Briefly share your experience level and what you’re looking for." required></textarea>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-regular fa-paper-plane"></i>
+                Send Message
+              </button>
+            </form>
+
+            <p class="contact-alt">
+              This form runs locally in your browser. For a direct, guaranteed contact channel, email
+              <a href="mailto:muhammadfaraz797@gmail.com">muhammadfaraz797@gmail.com</a> or message
+              <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer">on Telegram</a>.
+            </p>
+          </div>
+
+          <aside class="contact-card">
+            <p>
+              <strong>Important:</strong> Forex and CFD trading involve significant risk of loss and are not suitable
+              for every investor. There are no guaranteed profits, and past performance does not predict future
+              results.
+            </p>
+
+            <div class="contact-quick">
+              <a href="mailto:muhammadfaraz797@gmail.com">
+                <i class="fa-regular fa-envelope"></i>
+                Email · muhammadfaraz797@gmail.com
+              </a>
+              <a href="https://t.me/farazayy_y" target="_blank" rel="noreferrer">
+                <i class="fa-brands fa-telegram"></i>
+                Telegram · @farazayy_y
+              </a>
+            </div>
+
+            <p style="font-size:0.8rem;margin-top:0.4rem;">
+              All content shared through MFKBEAST FFX is for educational purposes only and should not be interpreted as
+              personalized financial advice.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 MFKBEAST FFX · Muhammad Faraz</span>
+      <span>
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Trading involves substantial risk. Only trade what you can afford to lose.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth nav scrolling and mobile toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').replace('#', '');
+        const target = document.getElementById(targetId);
+        if (target) {
+          const offset = 70;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Beast AI Assistant
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+    const askButton = document.getElementById('askButton');
+
+    const qaPairs = [
+      {
+        keywords: ['what is forex', 'forex basics', 'forex market', 'define forex'],
+        answer: 'Forex (foreign exchange) is the global market where currencies are exchanged. Prices move as traders, banks and institutions buy and sell one currency against another, such as EUR/USD or GBP/JPY.'
+      },
+      {
+        keywords: ['leverage', 'margin'],
+        answer: 'Leverage lets you control a larger position with a smaller amount of capital. For example, 1:100 leverage means $100 in the market for every $1 in your account. It amplifies both profits and losses, so risk management is critical.'
+      },
+      {
+        keywords: ['risk management', 'risk per trade', 'risk rules'],
+        answer: 'Risk management is the set of rules that protect your capital: fixed % risk per trade, clear stop-loss, maximum daily loss, and avoiding revenge or over-leveraged trading. Without risk rules, even a good strategy can fail.'
+      },
+      {
+        keywords: ['lot size', 'lots', 'pips'],
+        answer: 'Lot size is how big your position is. A standard lot is 100,000 units of the base currency. Pips measure price movement. Together with pip value and stop size, lot size determines how much you risk on a trade.'
+      },
+      {
+        keywords: ['spread', 'commission'],
+        answer: 'The spread is the difference between the bid (sell) and ask (buy) price. It is a cost to enter a trade. Some brokers also charge a separate commission per lot traded.'
+      },
+      {
+        keywords: ['technical analysis', 'price action'],
+        answer: 'Technical analysis focuses on price charts: trends, support/resistance, candlestick patterns, liquidity zones and market structure. It helps you define where it makes sense to enter, stop and take profit.'
+      },
+      {
+        keywords: ['fundamental analysis', 'news', 'economy'],
+        answer: 'Fundamental analysis looks at economic data and news such as interest rates, inflation, job reports and central bank decisions. These factors drive long-term currency strength and big volatility spikes.'
+      },
+      {
+        keywords: ['mfkbeast indicator', 'beast indicator'],
+        answer: 'The MFKBEAST Indicator is a custom tool that highlights buyer vs seller pressure, liquidity areas and high-probability execution zones, especially on lower timeframes like M1–M15. It is meant to support a rule-based strategy, not replace risk management.'
+      },
+      {
+        keywords: ['sessions', 'london', 'new york'],
+        answer: 'The main forex sessions are Asian, London and New York. Many traders focus on the London and New York overlap because that is when volume and volatility are typically highest.'
+      }
+    ];
+
+    function appendMessage(sender, text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `ai-message ${sender === 'You' ? 'user' : 'bot'}`;
+
+      const label = document.createElement('span');
+      label.className = 'ai-message-label';
+      label.textContent = `${sender}:`;
+
+      const body = document.createElement('span');
+      body.className = 'ai-message-text';
+      body.textContent = ` ${text}`;
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(body);
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getAIResponse(questionRaw) {
+      const question = questionRaw.toLowerCase();
+      for (const pair of qaPairs) {
+        if (pair.keywords.some(keyword => question.includes(keyword))) {
+          return pair.answer;
+        }
+      }
+      return 'I can help with general forex education such as what forex is, leverage, risk management, technical vs fundamental analysis and trading sessions. For personalized guidance or access to the MFKBEAST Indicator, please contact Muhammad Faraz directly on Telegram.';
+    }
+
+    function handleAsk(inputText) {
+      const text = (inputText || userInput.value || '').trim();
+      if (!text) return;
+      appendMessage('You', text);
+      const reply = getAIResponse(text);
+      appendMessage('Beast AI', reply);
+      userInput.value = '';
+      userInput.focus();
+    }
+
+    askButton.addEventListener('click', () => handleAsk());
+
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleAsk();
+      }
+    });
+
+    document.querySelectorAll('.ai-suggestions button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-question');
+        handleAsk(q);
+      });
+    });
+
+    // Initial message
+    appendMessage('Beast AI',
+      'Welcome to MFKBEAST FFX. Ask a basic forex question like “What is forex?”, “Explain leverage”, or “What is risk management?” (Educational only, no financial advice).');
+
+    // Contact form - simple local "sent" feedback
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message. Please also consider emailing or messaging on Telegram for a direct response.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
